@@ -1,23 +1,20 @@
-import logo from './logo.svg';
+import React, { useState } from 'react';
+import MapView from './componets/MapView.js';
+import WeatherInfo from './componets/WeatherInfo.js';
 import './App.css';
 
 function App() {
+  const [selectedCity, setSelectedCity] = useState(null);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app-container">
+      <h1>🌤️ Interactive Weather Map</h1>
+      <p>Натисни на місто, щоб переглянути поточну погоду.</p>
+
+      <div className="content">
+        <MapView onCitySelect={setSelectedCity} />
+        <WeatherInfo city={selectedCity} />
+      </div>
     </div>
   );
 }
